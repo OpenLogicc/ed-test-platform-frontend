@@ -1,10 +1,5 @@
 import type { ReactNode } from "react";
-import {
-  BookOpen,
-  CheckCircle2,
-  Target,
-  Users,
-} from "lucide-react";
+import { BookOpen, CheckCircle2, Target, Users } from "lucide-react";
 
 type AuthLayoutProps = {
   mode: "login" | "signup";

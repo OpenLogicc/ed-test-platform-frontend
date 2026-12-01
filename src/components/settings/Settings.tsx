@@ -102,11 +102,14 @@ export const Settings: React.FC = () => {
       }
 
       try {
-        const response = await fetch("http://localhost:8080/api/v1/user/profile", {
-          headers: {
-            Authorization: `Bearer ${token}`,
+        const response = await fetch(
+          "http://localhost:8080/api/v1/user/profile",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
           },
-        });
+        );
 
         if (!response.ok) {
           throw new Error("Could not load your profile from the server.");
@@ -123,8 +126,7 @@ export const Settings: React.FC = () => {
           name: updatedProfile.name || savedProfile.name,
           email: updatedProfile.email || savedProfile.email,
           mobile: updatedProfile.mobile || savedProfile.mobile,
-          targetExam:
-            updatedProfile.targetExam || savedProfile.targetExam,
+          targetExam: updatedProfile.targetExam || savedProfile.targetExam,
           targetExamYear:
             updatedProfile.targetExamYear || savedProfile.targetExamYear,
           bio: updatedProfile.bio || savedProfile.bio,
@@ -158,14 +160,17 @@ export const Settings: React.FC = () => {
     setSavingProfile(true);
 
     try {
-      const response = await fetch("http://localhost:8080/api/v1/user/profile", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        "http://localhost:8080/api/v1/user/profile",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(profile),
         },
-        body: JSON.stringify(profile),
-      });
+      );
 
       const data = await response.json();
 
@@ -224,7 +229,7 @@ export const Settings: React.FC = () => {
             currentPassword: passwords.currentPassword,
             newPassword: passwords.newPassword,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -278,7 +283,8 @@ export const Settings: React.FC = () => {
         <div>
           <h1 className="text-3xl font-bold text-white">Account Settings</h1>
           <p className="text-slate-400 text-sm mt-1">
-            Manage your personal information, password, and notification preferences.
+            Manage your personal information, password, and notification
+            preferences.
           </p>
         </div>
 
@@ -308,7 +314,9 @@ export const Settings: React.FC = () => {
               <h2 className="text-lg font-semibold text-white">
                 {profile.name || "Student Profile"}
               </h2>
-              <p className="text-sm text-slate-400">{profile.email || "No email loaded"}</p>
+              <p className="text-sm text-slate-400">
+                {profile.email || "No email loaded"}
+              </p>
             </div>
           </div>
 
@@ -553,7 +561,9 @@ export const Settings: React.FC = () => {
                 >
                   <div
                     className={`w-4 h-4 rounded-full bg-white transition-transform duration-300 ${
-                      notifications[item.key] ? "translate-x-6" : "translate-x-0"
+                      notifications[item.key]
+                        ? "translate-x-6"
+                        : "translate-x-0"
                     }`}
                   />
                 </button>

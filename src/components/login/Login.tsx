@@ -54,7 +54,9 @@ export default function Login() {
       }
 
       if (!data.token) {
-        throw new Error("Login response did not include an authentication token.");
+        throw new Error(
+          "Login response did not include an authentication token.",
+        );
       }
 
       localStorage.setItem("token", data.token);
@@ -75,7 +77,9 @@ export default function Login() {
       navigate("/home");
     } catch (error) {
       setErrorMessage(
-        error instanceof Error ? error.message : "Login failed. Please try again.",
+        error instanceof Error
+          ? error.message
+          : "Login failed. Please try again.",
       );
     } finally {
       setLoading(false);

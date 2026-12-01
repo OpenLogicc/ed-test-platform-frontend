@@ -64,7 +64,9 @@ export default function Signup() {
       const data = (await response.json()) as SignupResponse;
 
       if (!response.ok) {
-        throw new Error(data.message || "Registration failed. Please try again.");
+        throw new Error(
+          data.message || "Registration failed. Please try again.",
+        );
       }
 
       localStorage.setItem(
