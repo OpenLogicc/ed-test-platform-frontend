@@ -19,6 +19,15 @@ type SignupResponse = {
   message?: string;
 };
 
+const targetExamLabels: Record<string, string> = {
+  jee: "JEE Main & Advanced",
+  neet: "NEET UG",
+  upsc: "UPSC CSE",
+  cat: "CAT / MBA",
+  gate: "GATE",
+  boards: "Board Exams (Class 11-12)",
+};
+
 export default function Signup() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
@@ -58,6 +67,20 @@ export default function Signup() {
         throw new Error(data.message || "Registration failed. Please try again.");
       }
 
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          fullName: signupData.fullName,
+          name: signupData.fullName,
+          email: signupData.email,
+          mobileNumber: signupData.mobileNumber,
+          mobile: signupData.mobileNumber,
+          targetGoal: signupData.targetGoal,
+          targetExam:
+            targetExamLabels[signupData.targetGoal] ?? signupData.targetGoal,
+          targetExamYear: signupData.targetExamYear,
+        }),
+      );
       setSuccessMessage("Account created successfully!");
       window.setTimeout(() => navigate("/login"), 2000);
     } catch (error) {

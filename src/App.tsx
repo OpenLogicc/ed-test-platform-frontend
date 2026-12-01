@@ -10,12 +10,14 @@ import { TestSeries } from "./components/testSeries/TestSeries";
 import Login from "./components/login/Login";
 import Signup from "./components/login/Signup";
 import ProtectedRoute from "./components/login/ProtectedRoute";
+import HomePage from "./components/home/HomePage";
 // import { TestSeries } from './components/testSeries/testSeries';
 
 function App() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <Routes>
+        <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route element={<ProtectedRoute />}>

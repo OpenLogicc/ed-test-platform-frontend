@@ -58,9 +58,18 @@ export default function Login() {
       }
 
       localStorage.setItem("token", data.token);
+      const savedUser = localStorage.getItem("user");
+      const existingUser = savedUser
+        ? (JSON.parse(savedUser) as Record<string, unknown>)
+        : {};
       localStorage.setItem(
         "user",
-        JSON.stringify({ fullName: data.fullName, email: data.email }),
+        JSON.stringify({
+          ...existingUser,
+          fullName: data.fullName ?? existingUser.fullName,
+          name: data.fullName ?? existingUser.name,
+          email: data.email ?? existingUser.email,
+        }),
       );
       setSuccessMessage(`Welcome back, ${data.fullName}!`);
       navigate("/home");

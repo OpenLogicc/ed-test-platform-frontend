@@ -5,8 +5,8 @@ import { Dashboard } from "../dashBoard/DashBoard";
 import { Mentorships } from "../mentorships/Mentorships";
 import MyTests from "../my-tests/MyTests";
 import { SubjectDetails } from "../chapterTests/SubjectDetails";
-import { LogOut } from "lucide-react";
 import { Logout } from "../login/Logout";
+import { Settings } from "../settings/Settings";
 
 interface MainContentProps {
   section: string;
@@ -73,14 +73,7 @@ export const MainContent = ({ section }: MainContentProps) => {
           </div>
         );
       case "settings":
-        return (
-          <div className="bg-slate-800 rounded-3xl p-8 shadow-xl border border-slate-700">
-            <h1 className="text-4xl font-bold mb-3">Settings ⚙️</h1>
-            <p className="text-slate-400 text-lg">
-              Customize your preferences and account settings.
-            </p>
-          </div>
-        );
+        return <Settings />;
       case "logout":
         return <Logout />;
       default:
